@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Flight Scheduling Optimization | CPS 3440</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.6;
+            background: #f5f7fa;
+            color: #1f2937;
+        }
+
+        header {
+            background: #111827;
+            color: white;
+            padding: 70px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: auto;
+            color: #d1d5db;
+        }
+
+        nav {
+            background: white;
+            padding: 15px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        nav a {
+            color: #111827;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #2563eb;
+        }
+
+        section {
+            max-width: 1100px;
+            margin: auto;
+            padding: 65px 20px;
+        }
+
+        section h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #111827;
+        }
+
+        section h3 {
+            margin-top: 25px;
+            margin-bottom: 10px;
+        }
+
+        .hero-button {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 25px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .hero-button:hover {
+            background: #1d4ed8;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            color: #2563eb;
+        }
+
+        .algorithm {
+            border-left: 5px solid #2563eb;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+            background: white;
+        }
+
+        th, td {
+            padding: 14px;
+            border: 1px solid #d1d5db;
+            text-align: left;
+        }
+
+        th {
+            background: #111827;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f9fafb;
+        }
+
+        .dataset-box {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .highlight {
+            background: #e5edff;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 25px;
+        }
+
+        .team {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .member {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        footer {
+            background: #111827;
+            color: #d1d5db;
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        footer a {
+            color: white;
+        }
+
+        code {
+            background: #e5e7eb;
+            padding: 3px 6px;
+            border-radius: 4px;
+        }
+
+        @media (max-width: 700px) {
+            header h1 {
+                font-size: 2.2rem;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 5px 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header>
+        <h1>Flight Scheduling Optimization System</h1>
+
+        <p>
+            An algorithm engineering project focused on optimizing airline
+            flight schedules using real-world scheduling data and comparing
+            multiple algorithmic approaches.
+        </p>
+
+        <a class="hero-button"
+           href="https://github.com/YOUR-USERNAME/YOUR-REPOSITORY"
+           target="_blank">
+            View GitHub Repository
+        </a>
+    </header>
+
+
+    <!-- ================= NAVIGATION ================= -->
+
+    <nav>
+        <a href="#problem">Problem</a>
+        <a href="#dataset">Dataset</a>
+        <a href="#solution">Solution</a>
+        <a href="#algorithms">Algorithms</a>
+        <a href="#complexity">Complexity</a>
+        <a href="#results">Results</a>
+        <a href="#team">Team</a>
+        <a href="#resources">Resources</a>
+    </nav>
+
+
+    <!-- ================= PROBLEM ================= -->
+
+    <section id="problem">
+
+        <h2>The Problem</h2>
+
+        <p>
+            Airline scheduling involves assigning flights to available time
+            slots while considering scheduling constraints and competing
+            priorities. Poor scheduling can create inefficient use of
+            available resources and increase conflicts within the schedule.
+        </p>
+
+        <p>
+            The goal of this project is to develop a scheduling optimization
+            system that can process flight scheduling data and compare
+            different algorithmic strategies for producing efficient
+            schedules.
+        </p>
+
+        <div class="highlight">
+
+            <strong>Our main question:</strong>
+
+            <p>
+                How do different scheduling algorithms perform when applied
+                to the same airline scheduling problem, and how does their
+                performance change as the size of the input increases?
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= DATASET ================= -->
+
+    <section id="dataset">
+
+        <h2>Dataset</h2>
+
+        <p>
+            Our project uses the
+            <strong>Simple Flight Scheduling Optimization Dataset</strong>
+            published on Kaggle.
+        </p>
+
+        <div class="dataset-box">
+
+            <h3>Dataset Source</h3>
+
+            <p>
+                Kaggle:
+                <a
+                    href="https://www.kaggle.com/datasets/agrover112/simple-flight-scheduling-optimization-dataset"
+                    target="_blank">
+                    Simple Flight Scheduling Optimization Dataset
+                </a>
+            </p>
+
+            <h3>How We Use the Data</h3>
+
+            <p>
+                The dataset provides flight scheduling information that can
+                be processed by our algorithms to investigate scheduling
+                efficiency, conflicts, and optimization performance.
+            </p>
+
+            <p>
+                Additional information about the dataset, including its
+                fields, preprocessing steps, record count, and limitations,
+                will be documented as the project develops.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= SOLUTION ================= -->
+
+    <section id="solution">
+
+        <h2>Our Solution</h2>
+
+        <p>
+            We are building a scheduling optimization system that takes
+            flight scheduling data as input and applies multiple algorithmic
+            strategies to produce and evaluate schedules.
+        </p>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>1. Load Data</h3>
+                <p>
+                    Process the real-world airline scheduling dataset and
+                    prepare the relevant scheduling information.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>2. Generate Schedule</h3>
+                <p>
+                    Apply different scheduling strategies to organize the
+                    available flights and scheduling resources.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>3. Benchmark</h3>
+                <p>
+                    Measure runtime and other meaningful performance metrics
+                    across different input sizes.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>4. Compare</h3>
+                <p>
+                    Compare the algorithms theoretically and experimentally
+                    to understand their behavior as the problem scales.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= ALGORITHMS ================= -->
+
+    <section id="algorithms">
+
+        <h2>Algorithms</h2>
+
+        <p>
+            The project requires multiple substantive algorithmic approaches
+            that solve the same scheduling problem or provide a meaningful
+            comparison.
+        </p>
+
+        <div class="cards">
+
+            <div class="card algorithm">
+
+                <h3>Algorithm 1 — Baseline</h3>
+
+                <p>
+                    A straightforward scheduling approach that provides a
+                    baseline for measuring the performance of more efficient
+                    strategies.
+                </p>
+
+                <p>
+                    <strong>Implementation:</strong>
+                    To be finalized.
+                </p>
+
+            </div>
+
+
+            <div class="card algorithm">
+
+                <h3>Algorithm 2 — Greedy Scheduling</h3>
+
+                <p>
+                    A greedy strategy that makes scheduling decisions based
+                    on the best available choice at each step.
+                </p>
+
+                <p>
+                    <strong>Implementation:</strong>
+                    To be finalized.
+                </p>
+
+            </div>
+
+
+            <div class="card algorithm">
+
+                <h3>Algorithm 3 — Optimized Approach</h3>
+
+                <p>
+                    An alternative scheduling strategy or optimization that
+                    will be compared against the baseline and greedy
+                    approaches.
+                </p>
+
+                <p>
+                    <strong>Implementation:</strong>
+                    To be finalized.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= COMPLEXITY ================= -->
+
+    <section id="complexity">
+
+        <h2>Complexity Analysis</h2>
+
+        <p>
+            Each major algorithm will be analyzed using theoretical
+            time and space complexity and then compared with its observed
+            performance during experimentation.
+        </p>
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Algorithm</th>
+                    <th>Time Complexity</th>
+                    <th>Space Complexity</th>
+                    <th>Purpose</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Baseline</td>
+                    <td>To be determined</td>
+                    <td>To be determined</td>
+                    <td>Reference implementation</td>
+                </tr>
+
+                <tr>
+                    <td>Greedy</td>
+                    <td>To be determined</td>
+                    <td>To be determined</td>
+                    <td>Efficient scheduling strategy</td>
+                </tr>
+
+                <tr>
+                    <td>Optimized Approach</td>
+                    <td>To be determined</td>
+                    <td>To be determined</td>
+                    <td>Alternative optimization</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </section>
+
+
+    <!-- ================= RESULTS ================= -->
+
+    <section id="results">
+
+        <h2>Experimental Results</h2>
+
+        <p>
+            We will benchmark each algorithm using multiple input sizes and
+            compare runtime and other relevant scheduling metrics.
+        </p>
+
+        <div class="cards">
+
+            <div class="card">
+
+                <h3>Runtime</h3>
+
+                <p>
+                    Measure how long each algorithm takes to process
+                    increasingly large scheduling inputs.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Scheduling Performance</h3>
+
+                <p>
+                    Evaluate the quality and efficiency of the schedules
+                    produced by each approach.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Scalability</h3>
+
+                <p>
+                    Investigate how algorithm performance changes as the
+                    amount of scheduling data increases.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="highlight">
+
+            <strong>Results coming soon.</strong>
+
+            <p>
+                Benchmark data, charts, and experimental findings will be
+                added here after the algorithms have been implemented and
+                tested.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= DEMO ================= -->
+
+    <section id="demo">
+
+        <h2>Demo & Visualizations</h2>
+
+        <p>
+            This section will contain screenshots, charts, visualizations,
+            and demonstrations of the scheduling optimization system.
+        </p>
+
+        <div class="dataset-box">
+
+            <p>
+                <strong>Project demo:</strong>
+                Coming soon.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= TECHNOLOGIES ================= -->
+
+    <section id="technologies">
+
+        <h2>Technologies</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Python</h3>
+                <p>
+                    Primary programming language for implementing and
+                    benchmarking the scheduling algorithms.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Git & GitHub</h3>
+                <p>
+                    Version control, collaboration, source code management,
+                    and project documentation.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>GitHub Pages</h3>
+                <p>
+                    Hosting the public project portfolio website.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Data Analysis</h3>
+                <p>
+                    Tools for processing the dataset and presenting
+                    experimental results.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= TEAM ================= -->
+
+    <section id="team">
+
+        <h2>Team</h2>
+
+        <p>
+            Our project team is responsible for the implementation,
+            experimentation, documentation, and analysis of the scheduling
+            optimization system.
+        </p>
+
+        <div class="team">
+
+            <div class="member">
+
+                <h3>Team Member 1</h3>
+
+                <p>
+                    Algorithm Implementation
+                </p>
+
+            </div>
+
+            <div class="member">
+
+                <h3>Team Member 2</h3>
+
+                <p>
+                    Data & Experimental Analysis
+                </p>
+
+            </div>
+
+            <div class="member">
+
+                <h3>Team Member 3</h3>
+
+                <p>
+                    Software & Documentation
+                </p>
+
+            </div>
+
+            <div class="member">
+
+                <h3>Team Member 4</h3>
+
+                <p>
+                    Testing & Visualization
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= RESOURCES ================= -->
+
+    <section id="resources">
+
+        <h2>Resources</h2>
+
+        <div class="cards">
+
+            <div class="card">
+
+                <h3>GitHub Repository</h3>
+
+                <p>
+                    <a
+                        href="https://github.com/YOUR-USERNAME/YOUR-REPOSITORY"
+                        target="_blank">
+                        View source code and project files
+                    </a>
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Dataset</h3>
+
+                <p>
+                    <a
+                        href="https://www.kaggle.com/datasets/agrover112/simple-flight-scheduling-optimization-dataset"
+                        target="_blank">
+                        View Kaggle Dataset
+                    </a>
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Technical Paper</h3>
+
+                <p>
+                    Technical paper will be linked here when available.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Presentation</h3>
+
+                <p>
+                    Final presentation will be linked here when available.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <p>
+            <strong>Flight Scheduling Optimization System</strong>
+        </p>
+
+        <p>
+            CPS 3440 — Analysis of Algorithms
+        </p>
+
+        <p>
+            Fall 2026
+        </p>
+
+        <br>
+
+        <p>
+            Built as part of the CPS 3440 Algorithm Engineering Portfolio Project.
+        </p>
+
+    </footer>
+
+</body>
+</html>
