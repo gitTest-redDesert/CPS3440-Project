@@ -1,3 +1,4 @@
+All topics covering the project
 1. Project title and short summary
 2. Problem description
 3. Screenshot/visualization
