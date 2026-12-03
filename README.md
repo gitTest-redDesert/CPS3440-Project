@@ -8,7 +8,6 @@
 
 **INSTRUCTOR:** Brian Harley
 
----
 
 **PROJECT OVERVIEW**
 
@@ -88,23 +87,3 @@ With four scheduling slots:
 Python execution times are measured separately from the website's JavaScript execution times.
 
 All three algorithms have O(n log n) time complexity and O(n) space complexity for fixed capacity, including sorting.
-
-**RUNNING AND UPLOADING THE PROJECT**
-
-The project requires Python 3.10 or newer. No additional Python packages are required.
-
-The following commands can be used to run the project:
-
-- `python demo.py` – Runs the scheduling demonstration.
-- `python -m unittest discover -s tests -v` – Runs the test suite.
-- `python benchmark.py` – Runs performance benchmarks.
-- `python benchmark.py --output results-new` – Saves new benchmark results without replacing the existing results.
-- `python check_website_match.py` – Compares Python results against the JavaScript reference. Node.js is required for this comparison.
-
-**GITHUB UPLOAD INSTRUCTIONS**
-
-Upload the entire Python project folder as `python-project` inside the existing GitHub repository.
-
-Keep all algorithm files and supporting directories together. The existing `index.html` file and GitHub Pages settings should remain unchanged.
-
-The professor can access the existing website using the same GitHub Pages link and review the additional Python implementations, tests, benchmarks, and results directly in the repository.
