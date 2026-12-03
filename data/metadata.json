@@ -1,0 +1,27 @@
+{
+  "title": "BTS Reporting Carrier On-Time Performance, January 2024",
+  "source": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2024_1.zip",
+  "dictionary": "https://www.transtats.bts.gov/Fields.asp?gnoyr_VQ=FGJ",
+  "zip_sha256": "fe089b45523f9d4ac0ccd0e176a543d274e914ee5ae5bd384dbaafc7dc06ebfd",
+  "counts": {
+    "raw": 547271,
+    "cancelled": 20389,
+    "diverted": 1512,
+    "eligible": 525370,
+    "nyc": 30705
+  },
+  "airports": 334,
+  "nyc_origins": {
+    "JFK": 9177,
+    "LGA": 12086,
+    "EWR": 9442
+  },
+  "date_start": "2024-01-01",
+  "date_end": "2024-01-31",
+  "scenarios": 9885,
+  "nyc_scenarios": 93,
+  "source_csv": "On_Time_Reporting_Carrier_On_Time_Performance_(1987_present)_2024_1.csv",
+  "release_rule": "CRSDepTime converted to minutes + signed DepDelay",
+  "service_rule": "Observed TaxiOut minutes used as a proxy for service demand",
+  "priority_rule": "Higher max(0, DepDelay) first; ties by readiness then source row ID"
+}
