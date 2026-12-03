@@ -1,0 +1,69 @@
+COMMAND: -m unittest discover -s tests -v
+test_1200_random_reference_comparisons (test_algorithms.AlgorithmTests.test_1200_random_reference_comparisons) ... ok
+test_airport_days_are_separate (test_algorithms.AlgorithmTests.test_airport_days_are_separate) ... ok
+test_empty_ties_and_midnight (test_algorithms.AlgorithmTests.test_empty_ties_and_midnight) ... ok
+test_input_is_unchanged (test_algorithms.AlgorithmTests.test_input_is_unchanged) ... ok
+test_invalid_input (test_algorithms.AlgorithmTests.test_invalid_input) ... ok
+test_known_orders_and_non_preemption (test_algorithms.AlgorithmTests.test_known_orders_and_non_preemption) ... ok
+test_metrics_by_hand (test_algorithms.AlgorithmTests.test_metrics_by_hand) ... ok
+test_priority_and_sjf_are_different (test_algorithms.AlgorithmTests.test_priority_and_sjf_are_different) ... ok
+test_simultaneous_arrival_and_completion (test_algorithms.AlgorithmTests.test_simultaneous_arrival_and_completion) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.507s
+
+OK
+
+
+COMMAND: check_website_match.py
+PASS FCFS: 1 slots, 30,705 flights
+PASS SJF: 1 slots, 30,705 flights
+PASS Priority: 1 slots, 30,705 flights
+PASS FCFS: 2 slots, 30,705 flights
+PASS SJF: 2 slots, 30,705 flights
+PASS Priority: 2 slots, 30,705 flights
+PASS FCFS: 4 slots, 30,705 flights
+PASS SJF: 4 slots, 30,705 flights
+PASS Priority: 4 slots, 30,705 flights
+PASS FCFS: 8 slots, 30,705 flights
+PASS SJF: 8 slots, 30,705 flights
+PASS Priority: 8 slots, 30,705 flights
+PASS: 368,460 scheduled flight records match the original JavaScript.
+
+
+COMMAND: demo.py
+JFK, January 10, 2024: 290 flights, 4 simulated slots
+FCFS {
+  "count": 290,
+  "meanWait": 272.19310344827585,
+  "meanTurnaround": 294.81724137931036,
+  "p95Wait": 617.0,
+  "maxWait": 639.0,
+  "slowdown": 13.302915593228102,
+  "throughput": 10.122164048865619
+}
+SJF {
+  "count": 290,
+  "meanWait": 202.07931034482758,
+  "meanTurnaround": 224.70344827586206,
+  "p95Wait": 961.0,
+  "maxWait": 1393.0,
+  "slowdown": 7.496041887211418,
+  "throughput": 10.01150747986191
+}
+Priority {
+  "count": 290,
+  "meanWait": 280.6965517241379,
+  "meanTurnaround": 303.32068965517243,
+  "p95Wait": 676.0,
+  "maxWait": 698.0,
+  "slowdown": 14.248675766832527,
+  "throughput": 10.092807424593968
+}
+
+
+PASS: original archive checksum verified; rebuilding from BTS produced identical national and NYC data and metadata. No website output directory was created.
+
+PASS: original source scheduler, browser scheduler, and single-file website hashes are unchanged.
+
+PASS: all 12 capacity/policy quality summaries match the original JavaScript benchmark results within floating-point tolerance.
